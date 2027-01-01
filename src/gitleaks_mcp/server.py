@@ -45,6 +45,48 @@ TOOLS: list[dict[str, Any]] = [
                 "source"
             ]
         }
+    },
+    {
+        "name": "gitleaks_protect",
+        "description": "Scan staged git changes for secrets before commit (supports dry_run)",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "source": {
+                    "type": "string"
+                },
+                "dry_run": {
+                    "type": "boolean",
+                    "default": False
+                }
+            },
+            "required": [
+                "source"
+            ]
+        }
+    },
+    {
+        "name": "gitleaks_git_history",
+        "description": "Scan git commit log range for historical secrets (supports dry_run)",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "source": {
+                    "type": "string"
+                },
+                "log_opts": {
+                    "type": "string",
+                    "default": "-n 50"
+                },
+                "dry_run": {
+                    "type": "boolean",
+                    "default": False
+                }
+            },
+            "required": [
+                "source"
+            ]
+        }
     }
 ]
 
@@ -111,7 +153,7 @@ def handle_rpc_request(req: dict[str, Any]) -> dict[str, Any] | None:
     if method == "ping":
         return {"jsonrpc": "2.0", "id": req_id, "result": {}}
     if method == "initialize":
-        return {"jsonrpc": "2.0", "id": req_id, "result": {"protocolVersion": "2024-11-05", "capabilities": {"tools": {}}, "serverInfo": {"name": "gitleaks-mcp", "version": "0.1.0"}}}
+        return {"jsonrpc": "2.0", "id": req_id, "result": {"protocolVersion": "2024-11-05", "capabilities": {"tools": {}}, "serverInfo": {"name": "gitleaks-mcp", "version": "0.2.0"}}}
     if method == "tools/list":
         return {"jsonrpc": "2.0", "id": req_id, "result": {"tools": TOOLS}}
     if method == "tools/call":
