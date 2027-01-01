@@ -1,0 +1,35 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.YashkumarNavadiya/gitleaks-mcp",
+  "title": "gitleaks-mcp",
+  "description": "Zero-dependency MCP server for Gitleaks secret and credential scanning in repos.",
+  "repository": {
+    "url": "https://github.com/YashkumarNavadiya/gitleaks-mcp",
+    "source": "github"
+  },
+  "version": "0.1.0",
+  "packages": [
+    {
+      "registryType": "pypi",
+      "identifier": "gitleaks-mcp",
+      "version": "0.1.0",
+      "transport": {
+        "type": "stdio"
+      },
+      "environmentVariables": [
+        {
+          "name": "GITLEAKS_MCP_ALLOWED_ROOTS",
+          "description": "Optional path-separated allowed root directories",
+          "isRequired": false,
+          "isSecret": false
+        },
+        {
+          "name": "GITLEAKS_MCP_BIN",
+          "description": "Optional path override for gitleaks binary",
+          "isRequired": false,
+          "isSecret": false
+        }
+      ]
+    }
+  ]
+}
