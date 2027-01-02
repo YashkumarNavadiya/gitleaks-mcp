@@ -1,5 +1,6 @@
 # gitleaks-mcp
 
+[![Gitleaks MCP server](https://mcprush.com/badge/yashkumarnavadiya-gitleaks-mcp/card.svg)](https://mcprush.com/to/yashkumarnavadiya-gitleaks-mcp?ref=badge)
 [![PyPI](https://img.shields.io/pypi/v/gitleaks-mcp.svg)](https://pypi.org/project/gitleaks-mcp/) [![CI](https://github.com/YashkumarNavadiya/gitleaks-mcp/actions/workflows/ci.yml/badge.svg)](https://github.com/YashkumarNavadiya/gitleaks-mcp/actions/workflows/ci.yml) [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE) [![MCP Registry](https://img.shields.io/badge/MCP_Registry-Published-38bdf8.svg)](https://registry.modelcontextprotocol.io/)
 
 Zero-dependency MCP server for Gitleaks secret and credential scanning in repos.
